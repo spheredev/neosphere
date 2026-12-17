@@ -1,6 +1,6 @@
 /**
  *  Sphere: the JavaScript game platform
- *  Copyright (c) 2015-2025, Where'd She Go?
+ *  Copyright (c) 2015-2027, Where'd She Go?
  *  All rights reserved.
  *
  *  Redistribution and use in source and binary forms, with or without
@@ -33,6 +33,7 @@
 #include "neosphere.h"
 #include "pegasus.h"
 
+#include "ai.h"
 #include "api.h"
 #include "audio.h"
 #include "blend_op.h"
@@ -280,6 +281,7 @@ static bool js_Sphere_restart                (int num_args, bool is_ctor, intptr
 static bool js_Sphere_setResolution          (int num_args, bool is_ctor, intptr_t magic);
 static bool js_Sphere_shutDown               (int num_args, bool is_ctor, intptr_t magic);
 static bool js_Sphere_sleep                  (int num_args, bool is_ctor, intptr_t magic);
+static bool js_new_AI                        (int num_args, bool is_ctor, intptr_t magic);
 static bool js_BlendOp_get_Default           (int num_args, bool is_ctor, intptr_t magic);
 static bool js_new_BlendOp                   (int num_args, bool is_ctor, intptr_t magic);
 static bool js_Color_get_Default             (int num_args, bool is_ctor, intptr_t magic);
@@ -512,6 +514,7 @@ static bool js_SSj_now        (int num_args, bool is_ctor, intptr_t magic);
 static bool js_SSj_profile    (int num_args, bool is_ctor, intptr_t magic);
 #endif
 
+static void js_AI_finalize              (void* host_ptr);
 static void js_BlendOp_finalize         (void* host_ptr);
 static void js_DirectoryStream_finalize (void* host_ptr);
 static void js_FileStream_finalize      (void* host_ptr);
@@ -1004,6 +1007,7 @@ pegasus_init(int api_level, int target_api_level)
 
 	if (api_level >= 4) {
 		api_define_prop_static("Transform", "Identity", js_Transform_get_Identity, NULL, 0);
+		api_define_class("AI", PEGASUS_AI, js_new_AI, js_AI_finalize, 0);
 		api_define_func("Color", "fromRGBA", js_Color_fromRGBA, 0);
 		api_define_func("Dispatch", "onExit", js_Dispatch_onExit, 0);
 		api_define_func_async("File", "exists", js_File_exists, 0);
@@ -1353,6 +1357,22 @@ js_Sphere_sleep(int num_args, bool is_ctor, intptr_t magic)
 	jsal_unref(resolver);
 	dispatch_defer(script, num_frames, JOB_ON_UPDATE, false);
 	return true;
+}
+
+static bool
+js_new_AI(int num_args, bool is_ctor, intptr_t magic)
+{
+	ai_t* ai;
+
+	ai = ai_new(10000, AI_TIMER);
+	jsal_push_class_obj(PEGASUS_AI, ai, true);
+	return true;
+}
+
+static void
+js_AI_finalize(void* host_ptr)
+{
+	ai_unref(host_ptr);
 }
 
 static bool

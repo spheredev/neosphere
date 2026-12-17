@@ -35,6 +35,7 @@ engine_sources=src/neosphere/main.c \
    src/shared/unicode.c \
    src/shared/vector.c \
    src/shared/xoroshiro.c \
+   src/neosphere/ai.c \
    src/neosphere/animation.c \
    src/neosphere/atlas.c \
    src/neosphere/audio.c \

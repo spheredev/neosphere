@@ -1,6 +1,6 @@
 /**
  *  Sphere: the JavaScript game platform
- *  Copyright (c) 2015-2025, Where'd She Go?
+ *  Copyright (c) 2015-2027, Where'd She Go?
  *  All rights reserved.
  *
  *  Redistribution and use in source and binary forms, with or without
@@ -661,7 +661,7 @@ map_engine_start(const char* filename, int framerate)
 		map_engine_draw_map();
 
 		// don't clear the backbuffer.  the Sphere 1.x map engine has a bug where it doesn't
-		// clear the backbuffer between frames; as it turns out, a good deal of of v1 code relies
+		// clear the backbuffer between frames; as it turns out, a good deal of v1 code relies
 		// on that behavior.
 		events_tick(1, false, s_frame_rate);
 	}

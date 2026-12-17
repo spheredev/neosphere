@@ -1,6 +1,6 @@
 /**
  *  Sphere: the JavaScript game platform
- *  Copyright (c) 2015-2025, Where'd She Go?
+ *  Copyright (c) 2015-2027, Where'd She Go?
  *  All rights reserved.
  *
  *  Redistribution and use in source and binary forms, with or without
